@@ -7,10 +7,11 @@ function addTask() {
   if (taskText === "") return;
 
   const li = document.createElement("li");
-  li.innerHTML = `
-    ${taskText}
-    <button onclick="this.parentElement.remove()">X</button>
-  `;
+  const remove = document.createElement("button");
+  li.textContent = taskText; // as text, so typed HTML can't run
+  remove.textContent = "X";
+  remove.onclick = () => li.remove();
+  li.appendChild(remove);
 
   taskList.appendChild(li);
   input.value = "";
